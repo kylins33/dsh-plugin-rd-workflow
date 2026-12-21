@@ -3,10 +3,8 @@
 > 适用版本：0.1.0
 > 验证环境：DeepSeek Harness 0.2.2-rc.3，Windows，desktop 配置
 > 适用于：使用 DeepSeek Harness（DSH）的开发者、团队和分享接收者
-> 上游技能来源：[mattpocock/skills](https://github.com/mattpocock/skills) 1.3.2，MIT 许可
-> 本插件仓库：[kylins33/dsh-plugin-rd-workflow](https://github.com/kylins33/dsh-plugin-rd-workflow)
-
-这是一份面向使用者的完整说明：插件是什么、装在哪里、怎么分享给别人、第一次怎么用，以及日常工作中每一步具体该怎么操作。
+> 技能来源：基于对[mattpocock/skills](https://github.com/mattpocock/skills) 1.3.2拓展
+> 作者：kylins
 
 ## 0. 一分钟上手
 
@@ -114,7 +112,6 @@
 ### 3.1 插件在哪里
 
 - **源码目录**：一个名为 `dsh-plugin-rd-workflow` 的文件夹，里面包含 `package.json`、`index.js`、`cordis.patch.yml`、`skills/`、`locale/`、`icon.svg`、许可证和文档。
-- **公开仓库**：[https://github.com/kylins33/dsh-plugin-rd-workflow](https://github.com/kylins33/dsh-plugin-rd-workflow)。仓库根目录就是插件源码，可在仓库页面选择 **Code → Download ZIP** 获取。
 - **DSH 安装后的位置**：每个 profile 自己的 `node_modules/dsh-plugin-rd-workflow`。如果你是通过本地目录安装的，那里通常是一个指向源码目录的链接；实际的源码仍在你选择的位置。
 - **在界面里看**：DSH 侧边栏 **Plugins** 页面中的 **研发工作流**（英文界面为 **R&D workflow**）。
 - **记忆文件的位置**：不在插件目录里，而在每个使用它的仓库的 `docs/rd/` 下。
@@ -141,13 +138,13 @@ Compress-Archive -Path .\dsh-plugin-rd-workflow -DestinationPath .\dist\dsh-plug
 - 保留 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `licenses/mattpocock-skills-LICENSE.txt`，这是 Matt Pocock 技能的 MIT 署名与许可。
 - 只需分享一个版本；接收者不需要安装上游仓库，也不需要安装任何依赖。
 
-本插件的公开仓库是 [kylins33/dsh-plugin-rd-workflow](https://github.com/kylins33/dsh-plugin-rd-workflow)，仓库根目录就是可分发的插件包。别人可以直接从仓库页面 **Code → Download ZIP** 获取源码。对方需要有 DSH；只把技能复制到别的 AI 工具里，不等于安装了这个 DSH 插件。
+也可以把源码目录放到 Git 仓库中分享。对方需要有 DSH；只把技能复制到别的 AI 工具里，不等于安装了这个 DSH 插件。
 
 ### 3.3 给接收者：怎么安装
 
 **方式 A：DSH 桌面端从本地目录安装（推荐给没有命令行的人）**
 
-1. 如果拿到的是分享包，解压 `dsh-plugin-rd-workflow-0.1.0.zip`；如果是从 GitHub 下载的，解压仓库 ZIP 即可。两者都应得到一个包含 `package.json` 的文件夹（GitHub 源码包通常带 `-main` 后缀，不影响安装）。
+1. 解压 `dsh-plugin-rd-workflow-0.1.0.zip`，得到包含 `package.json` 的 `dsh-plugin-rd-workflow` 文件夹。
 2. 打开 DSH，进入侧边栏 **Plugins**。
 3. 选择 **Add plugin**（添加插件），选中解压后的文件夹。
 4. 确认插件出现在列表中并处于启用状态。若界面没有立即刷新，重新打开 Plugins 页面。
