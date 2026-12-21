@@ -2,7 +2,7 @@
   "name": "dsh-plugin-rd-workflow",
   "version": "0.1.0",
   "private": true,
-  "description": "Code-quality-focused R&D workflow for DeepSeek Harness: living project map, thinking log, forbidden-pitfalls file, module agent team, shortest-path discipline, docs and diagrams, plus Matt Pocock's engineering skills.",
+  "description": "Code-quality-focused R&D workflow for DeepSeek Harness: living project map with feature checklist, problem investigation records and experiment areas; thinking log; forbidden-pitfalls file; module agent team; reproduce-before-fix diagnosis; shortest-path discipline; docs and diagrams; plus Matt Pocock's engineering skills.",
   "license": "MIT",
   "repository": {
     "type": "git",
