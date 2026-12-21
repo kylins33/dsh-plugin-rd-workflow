@@ -1,0 +1,17 @@
+# R&D workflow bundle for DeepSeek Harness.
+#
+# 1. A profile-global skill provider serves the skills bundled under ./skills.
+#    The path is resolved from this installed package, not from a hard-coded
+#    workspace location. includeDefaultRoots is false so this provider does
+#    not duplicate the project and user skill roots already served by the
+#    agent preset.
+# 2. A small Host plugin adds the R&D operating agreement to the system prompt.
+- insert:
+    - id: rd-workflow-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: rd-workflow
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-plugin-rd-workflow/package.json')), 'skills')
+    - id: rd-workflow-guidance
+      name: 'dsh-plugin-rd-workflow'

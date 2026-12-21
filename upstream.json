@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/mattpocock/skills",
+  "version": "1.3.2",
+  "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+  "commitDate": "2026-12-19T08:54:59Z",
+  "license": "MIT",
+  "includedSkills": 39,
+  "officialPromotedSkills": 27,
+  "extraSkills": {
+    "in-progress": 9,
+    "misc": 3
+  },
+  "deprecatedSkillsIncluded": 0,
+  "notes": "Skills were flattened from skills/<bucket>/<name> to skills/<name> for DSH one-level discovery. SKILL.md and resource files were not otherwise modified."
+}

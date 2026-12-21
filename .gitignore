@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local packaging and build outputs
+dist/
+*.tgz
+*.zip
+
+# Logs and local OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

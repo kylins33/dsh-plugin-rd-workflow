@@ -1,0 +1,53 @@
+{
+  "name": "dsh-plugin-rd-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "R&D workflow for DeepSeek Harness: living project map, thinking log, forbidden-pitfalls file, module agent team, shortest-path discipline, docs and diagrams, plus Matt Pocock's engineering skills.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kylins33/dsh-plugin-rd-workflow.git"
+  },
+  "homepage": "https://github.com/kylins33/dsh-plugin-rd-workflow#readme",
+  "bugs": {
+    "url": "https://github.com/kylins33/dsh-plugin-rd-workflow/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "USAGE.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses",
+    "upstream.json"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "rd",
+    "research-and-development",
+    "project-map",
+    "decision-log",
+    "agent-team",
+    "subagent",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

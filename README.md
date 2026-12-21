@@ -1,0 +1,118 @@
+# dsh-plugin-rd-workflow
+
+DeepSeek Harness 的研发工作流插件。它把 Matt Pocock 的工程技能、项目记忆、主会话 lead 与模块子智能体、最短路径约束、文档和图表流程放在一个包内。
+
+> 仓库：[kylins33/dsh-plugin-rd-workflow](https://github.com/kylins33/dsh-plugin-rd-workflow)
+> 完整介绍、分享方式和日常具体用法见 [USAGE.md](./USAGE.md)。
+
+- 不新增模型工具，不新增网络客户端，不替用户改仓库。
+- 复用 DSH 内置的 `subagent`、文件、Shell 和技能能力。
+- 项目记忆是普通 Markdown 文件，不依赖本插件也能阅读和迁移。
+
+## 包含内容
+
+**上游技能**：来自 [mattpocock/skills](https://github.com/mattpocock/skills) 1.3.2，commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`，MIT 许可。共 39 个技能，已按 DSH 的单层发现规则拍平到 `skills/<name>/`：
+
+- 官方插件发布的 27 个技能，含 `/setup-matt-pocock-skills`、`/grill-with-docs`、`/to-spec`、`/to-tickets`、`/implement`、`/wayfinder`、`/ask-matt`、`/tdd`、`/code-review` 等。
+- 上游 `in-progress` 的 9 个和 `misc` 的 3 个技能也一并收录；上游 `deprecated` 目录为空。
+
+**研发工作流技能**：
+
+| 触发 | 类型 | 作用 |
+| --- | --- | --- |
+| `/rd-workflow` | 模型和用户 | 研发工作流操作手册：四份记忆、工作循环、lead 与模块智能体规则 |
+| `/rd-start` | 模型和用户 | 项目启动：先确认需求，再通读项目，建立四份记忆和团队方案 |
+| `/rd-team` | 模型和用户 | lead 拆分模块、派工委派、续派、集成和重建模块智能体 |
+| `/rd-no-detour` | 模型和用户 | 最短有效路径，防止小需求变成大改动 |
+| `/rd-doc` | 模型和用户 | 写/更新 README、设计文档、ADR、API 文档、运维手册 |
+| `/rd-diagram` | 模型和用户 | 画/更新架构、依赖、时序、数据流、状态、ERD、时间线 |
+| `/rd-map` | 仅用户 | 显式创建或刷新 `docs/rd/PROJECT_MAP.md` |
+| `/rd-think` | 仅用户 | 向 `docs/rd/THINKING.md` 追加一条思考记录 |
+| `/rd-forbidden` | 仅用户 | 向 `docs/rd/FORBIDDEN.md` 登记一条禁止项或坑 |
+
+“仅用户”技能不出现在模型技能目录里，只通过 `/命令` 主动触发；日常维护由系统提示中的约定和 `rd-workflow` 的规则完成。
+
+**一段常驻系统提示**：插件在启用期间给本配置下每个会话追加约一段“研发工作流”约定，要求读取 `docs/rd/`、维护记忆、主会话做 lead、走最短路径。它只在工作区是软件项目或存在 `docs/rd/` 时才起作用。禁用本插件即可同时移除所有技能和这段提示。
+
+## 项目记忆
+
+在仓库中使用时，记忆固定在：
+
+| 文件 | 内容 |
+| --- | --- |
+| `docs/rd/PROJECT_MAP.md` | 项目地图：概览、运行与验证、模块索引、核心流程、数据与接口、依赖、不变量、风险、负责人、变更记录 |
+| `docs/rd/THINKING.md` | 思考记录：只追加的意图、证据、选项取舍、决定、结果 |
+| `docs/rd/FORBIDDEN.md` | 禁止文件：已确认的禁止动作与坑、范围、根因、安全替代方案、解除条件 |
+| `docs/rd/TEAM.md` | 团队职责：模块边界、`mod-<模块>` 职责书、派工记录、重建说明 |
+
+`docs/rd/` 只在用户真正运行 `rd-start` 或相关流程时才会被创建，安装插件本身不会写任何仓库。
+
+## 使用方式
+
+1. 确认插件已在 **Plugins** 中启用。
+2. 如果仓库还没运行过 Matt Pocock 的工程技能初始化，先运行一次 `/setup-matt-pocock-skills`，配置 issue tracker、triage labels 和领域文档位置。
+3. 在项目开始时运行 `/rd-start`，或者在自然语言里明确要求初始化研发工作流。它会先确认需求，再读项目并写 `docs/rd/`。
+4. 需求确认后，运行 `/rd-team` 或直接让模型继续。主会话会按模块用 `subagent` 建立 `mod-<模块>`，模块智能体只负责自己的范围。
+5. 后续每次工作结束，lead 更新项目地图、思考记录、禁止文件和团队派工记录。需要显式整理时用 `/rd-map`、`/rd-think`、`/rd-forbidden`。
+
+### 智能体团如何保持主会话干净
+
+- 主会话只负责需求、拆分、下发、成果汇总、集成和用户答复。
+- 模块智能体用 `subagent` 新建干净上下文，不使用继承主会话历史的 `subagent_fork`。
+- 同一根会话内用 `send_message` 找同名模块智能体继续派工；模块智能体保持自己的连续上下文。
+- 新的根会话看不到旧根会话的子智能体，因此按 `docs/rd/TEAM.md` 的职责书重建同名智能体，而不是假设它记得过去。
+- 只有 lead 写共享记忆文件；模块智能体在报告中返回“记忆增量”。
+- 要求模块智能体返回短的结构化报告：结果、修改文件、验证、记忆增量、风险。主会话不粘贴大段子日志。
+- DSH 的 Agent Teams 共享任务板是可选能力；流程不依赖它。需要时在根会话的模型与推理菜单中开启 Agent Teams（智能体团队）。
+
+### 不走绕路
+
+`rd-no-detour` 要求任何实现前先做范围判断：请求、验收、可复用项、最小改动和不做清单。按“复用 → 扩展既有接缝 → 新增”的顺序选择，不新增与验收无关的功能、抽象、依赖、配置、重构或文档，达标即停。超过最小改动的部分必须有正确性、验收或既有接口限制上的理由，并记入思考记录。
+
+## 文档与图表
+
+- `rd-doc` 根据现有文档布局选择 README、设计文档、ADR、API、运维手册或入门指南，并使用 `rd-doc/references/doc-templates.md` 的骨架。学术论文和 Office 文件仍使用 DSH 对应的学术写作或 Office 技能。
+- `rd-diagram` 先确定图表要回答的问题，再选图型。环境中有 Archify 技能时优先用它生成可交互 HTML；否则使用 Markdown 中的 Mermaid，不新增渲染依赖。图表放在 `docs/rd/diagrams/`（或仓库现有图表目录），并登记索引、链接回项目地图。
+
+## 与其他技能的关系
+
+- 上游技能按用户可否主动触发分为 user-invoked 与 model-invoked；模型不会自动加载 `/grill-with-docs`、`/to-spec`、`/implement` 等仅用户技能，需要用户输入命令。
+- `/ask-matt` 可帮助在上游技能之间选择；本插件的 `rd-start` 负责研发启动和项目记忆，两者互补。
+- 同一技能名在 DSH 中会按层级去重。用户在 `~/.agents/skills` 或项目里已有的同名技能会优先于本插件内置的同名副本；插件内置版本在本地没有同名技能时生效。因此 `pr`、`perfect-docs`、`writing-for-agents`、`implement-spec` 等本地缺失的技能会直接可用，而已有本地旧副本的技能仍使用本地版本。若想让插件内置版本接管同名技能，需要先移除或改名本地副本；插件不会自动删除、改动这些副本。
+- 插件不包含 Archify、Office、学术写作等技能；它们如果已在当前环境安装，会被 `rd-diagram` 等流程按名称复用。
+
+## 安装、更新与卸载
+
+- 安装：在 DSH 的 **Plugins** 页面选择从本地安装本目录，或让 `plugin_manager` 的 `install_bundle` 指向本目录。
+- 从 GitHub 获取：在仓库页面选择 **Code → Download ZIP**，解压得到包含 `package.json` 的目录，再按上一条在 **Plugins** 中安装。本仓库根目录就是插件包；详细步骤见 [USAGE.md](./USAGE.md) 第 3 节。
+- 本包通过本地目录链接安装时，`skills/`、`index.js`、`cordis.patch.yml` 等文件必须留在原目录，不要移动或删除。
+- 更新上游技能时，重新拉取 `mattpocock/skills`，把 `skills/<bucket>/<name>/` 拍平替换到本包 `skills/`，保留上游许可，更新 `upstream.json` 与本说明中的版本/commit。
+- 卸载：在 **Plugins** 中禁用或移除本插件。它不会删除用户仓库里的 `docs/rd/`，也不会删除 `~/.agents/skills` 中的任何副本。
+
+## 文件结构
+
+```text
+dsh-plugin-rd-workflow/
+├─ index.js                   系统提示约定（Host 插件）
+├─ cordis.patch.yml           技能提供者 + 系统提示行
+├─ locale/                    插件标题与说明
+├─ icon.svg                   插件图标
+├─ skills/                    39 个上游技能 + 9 个研发工作流技能
+├─ licenses/                  上游 MIT 许可全文
+├─ THIRD_PARTY_NOTICES.md     上游归属与修改说明
+├─ upstream.json              上游版本、commit 与收录范围
+├─ USAGE.md                   完整安装、分享与日常使用指南
+└─ README.md
+```
+
+## 边界与已知限制
+
+- 安装本插件不修改任何项目；`docs/rd/` 由后续技能流程写入。系统提示只负责引导，仓库还没有 `docs/rd/` 时不会自动创建记忆，需要用户明确启动 `rd-start`。
+- 子智能体只在当前根会话的 subagent 树中可发现和续聊；跨主会话的模块连续性来自 `TEAM.md` 和记忆文件，不是子智能体的持久记忆。
+- 依赖仓库中的模型能够看到 `docs/rd/`；如果使用不读取项目文件的模型或宿主，需要手动把相关文件作为上下文提供。系统提示约定仅在启用本插件的 DSH 配置中生效。
+- 插件没有独立 Web 面板或可视化预览，交互入口是 Plugins 页面、斜杠命令和系统提示。
+- 上游部分技能会按自己的说明调用外部 CLI（例如 GitHub 的 `gh`）或网络；这些由上游技能在需要时使用，本插件本身不发起网络请求。
+
+## 许可
+
+插件自身代码、新增技能和文档采用 MIT 许可（见 [LICENSE](./LICENSE)）。随包分发的 Matt Pocock 技能采用上游 MIT 许可，版权与许可全文见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和 [licenses/mattpocock-skills-LICENSE.txt](./licenses/mattpocock-skills-LICENSE.txt)。
