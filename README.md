@@ -1,6 +1,6 @@
 # dsh-plugin-rd-workflow
 
-DeepSeek Harness 的研发工作流插件。它把 Matt Pocock 的工程技能、项目记忆、主会话 lead 与模块子智能体、最短路径约束、文档和图表流程放在一个包内。
+DeepSeek Harness 的研发工作流插件。目标是持续提高代码质量：通过需求对齐、可追溯的项目记忆、清晰的主会话/模块智能体分工、最短路径约束和文档图表同步，让每次改动更可靠、更易维护。它把 Matt Pocock 的工程技能、项目记忆、主会话 lead 与模块子智能体、最短路径约束、文档和图表流程放在一个包内。
 
 > 仓库：[kylins33/dsh-plugin-rd-workflow](https://github.com/kylins33/dsh-plugin-rd-workflow)
 > 完整介绍、分享方式和日常具体用法见 [USAGE.md](./USAGE.md)。
@@ -83,9 +83,11 @@ DeepSeek Harness 的研发工作流插件。它把 Matt Pocock 的工程技能�
 
 ## 安装、更新与卸载
 
-- 安装：在 DSH 的 **Plugins** 页面选择从本地安装本目录，或让 `plugin_manager` 的 `install_bundle` 指向本目录。
-- 从 GitHub 获取：在仓库页面选择 **Code → Download ZIP**，解压得到包含 `package.json` 的目录，再按上一条在 **Plugins** 中安装。本仓库根目录就是插件包；详细步骤见 [USAGE.md](./USAGE.md) 第 3 节。
-- 本包通过本地目录链接安装时，`skills/`、`index.js`、`cordis.patch.yml` 等文件必须留在原目录，不要移动或删除。
+- 从 Git 安装（推荐）：
+  - 有 DSH CLI 时运行 `dsh plugin --profile desktop add https://github.com/kylins33/dsh-plugin-rd-workflow.git`（把 `desktop` 换成实际 profile）。
+  - 桌面端没有 `dsh` 命令时，先 `git clone https://github.com/kylins33/dsh-plugin-rd-workflow.git`，或者在仓库页面选择 **Code → Download ZIP**；解压后在 **Plugins → Add plugin** 中选择包含 `package.json` 的文件夹。
+- 安装一次即可：这是 profile 级插件，安装后该 profile 的所有会话都能使用；不需要另外安装上游技能或依赖。详细步骤和验证见 [USAGE.md](./USAGE.md) 第 2 节。
+- 通过本地目录链接安装时，`skills/`、`index.js`、`cordis.patch.yml` 等文件必须留在原目录，不要移动或删除。
 - 更新上游技能时，重新拉取 `mattpocock/skills`，把 `skills/<bucket>/<name>/` 拍平替换到本包 `skills/`，保留上游许可，更新 `upstream.json` 与本说明中的版本/commit。
 - 卸载：在 **Plugins** 中禁用或移除本插件。它不会删除用户仓库里的 `docs/rd/`，也不会删除 `~/.agents/skills` 中的任何副本。
 
