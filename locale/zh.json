@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "研发工作流",
-    "description": "以提高代码质量为目标，把仓库变成持续积累的研发工作区。内置 mattpocock/skills 的 39 个技能（含 /setup-matt-pocock-skills），并新增 /rd-workflow、/rd-start、/rd-team、/rd-map、/rd-think、/rd-forbidden、/rd-diagnose、/rd-experiment、/rd-no-detour、/rd-doc、/rd-diagram 流程。项目记忆固定在 docs/rd/：PROJECT_MAP.md（项目地图）、THINKING.md（思考记录）、FORBIDDEN.md（禁止文件）、TEAM.md（团队职责书）；项目地图还记录功能清单与验收、问题排查记录和实验区。主会话担任 lead，把模块任务交给具名、干净上下文的子智能体；不新增工具，也不访问网络。插件会在本配置下每个会话的系统提示中加入一段简短的研发约定；不想要时禁用本插件即可。项目或用户技能目录中已有的同名技能会优先于插件内置副本。模块派工依赖智能体组合中的 subagent 工具；复杂图表在环境存在 Archify 技能时复用 Archify。"
+    "description": "以提高代码质量为目标，把仓库变成持续积累的研发工作区。内置 mattpocock/skills 的 39 个技能（含 /setup-matt-pocock-skills），并新增 /rd-workflow、/rd-start、/rd-team、/rd-map、/rd-think、/rd-forbidden、/rd-diagnose、/rd-experiment、/rd-no-detour、/rd-doc、/rd-diagram 流程。项目记忆固定在 docs/rd/：PROJECT_MAP.md（项目地图）、THINKING.md（思考记录）、FORBIDDEN.md（禁止文件）、TEAM.md（团队职责书）；项目地图还记录功能清单与验收、问题排查记录和实验区。ARCHITECTURE.md 保存总架构图，每个模块在 modules/ 下有专属文档，包含同步的总架构图、模块架构图和持续更新的状态机。主会话担任 lead，把模块任务交给具名、干净上下文的子智能体；不新增工具，也不访问网络。插件会在本配置下每个会话的系统提示中加入一段简短的研发约定；不想要时禁用本插件即可。项目或用户技能目录中已有的同名技能会优先于插件内置副本。模块派工依赖智能体组合中的 subagent 工具；架构图/状态机主图用文档内 Mermaid，复杂专题图在环境存在 Archify 技能时可复用 Archify 作为补充。"
   }
 }

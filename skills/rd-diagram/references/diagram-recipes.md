@@ -2,19 +2,22 @@
 
 这些都是起点。只保留能回答当前问题的节点和关系，删除无关部分。
 
+> 总架构图、模块架构图和状态机必须写进 `docs/rd/ARCHITECTURE.md` 或对应模块文档（Mermaid 源码），并遵守 `../../rd-workflow/references/architecture-templates.md` 的同步标记；不要把必填架构图只放在 `docs/rd/diagrams/`。
+
 ## 类型选择
 
 | 问题 | 图型 | 优先工具 |
 | --- | --- | --- |
-| 系统由哪些模块/外部系统组成，边界在哪 | 架构/上下文图 | archify；否则 Mermaid `flowchart` |
-| 模块之间谁依赖谁 | 依赖图 | archify；否则 Mermaid `flowchart` |
+| 系统由哪些模块/外部系统组成，边界在哪 | 总架构/上下文图 | 文档内 Mermaid `flowchart`；必须放 `ARCHITECTURE.md`，archify HTML 只能作补充 |
+| 模块内部组件、接口和边界如何组织 | 模块架构图 | 文档内 Mermaid `flowchart`；必须放对应模块文档 |
+| 模块之间谁依赖谁 | 依赖图 | 架构文档内用 Mermaid；专题图可用 archify 或 Mermaid |
+| 有哪些状态、什么事件触发转换 | 状态图 | 文档内 Mermaid `stateDiagram-v2`；模块状态机放模块文档，跨模块状态机放 `ARCHITECTURE.md` |
 | 一次调用按什么顺序经过谁 | 时序图 | archify；否则 Mermaid `sequenceDiagram` |
 | 数据从哪来、经过什么、存到哪 | 数据流图 | archify；否则 Mermaid `flowchart` |
-| 有哪些状态、什么事件触发转换 | 状态图 | archify；否则 Mermaid `stateDiagram-v2` |
 | 实体和关系 | ERD | archify；否则 Mermaid `erDiagram` |
 | 事件顺序/阶段 | 时间线 | archify；否则 Mermaid `timeline` |
 
-使用 archify 时，按该技能的流程从仓库证据生成；把产物放进仓库的图表目录并登记索引。下面只给 Mermaid 的最小骨架。
+使用 archify 时，按该技能的流程从仓库证据生成；作为补充图放进仓库的图表目录并登记索引，不替代架构/模块文档里的必填 Mermaid 主图。下面只给 Mermaid 的最小骨架。
 
 ## 架构/上下文
 
