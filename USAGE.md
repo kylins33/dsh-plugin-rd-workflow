@@ -578,9 +578,9 @@ DSH 会按层级对技能去重。用户在 `~/.agents/skills` 或项目 `.agent
 - 读取项目现有启动、测试、预览、仿真和日志方式；为项目生成/维护 `verify-<app>` skill，通常放在 `.agents/skills/verify-<app>/SKILL.md`（沿用项目已有 skill 目录约定）。它包含功能地图和 Launch / Doctor / Drive / Evidence / Cleanup，模板见 `skills/rd-verify/references/verification-skill-template.md`。
 - 功能地图从用户视角列出“有什么、怎么到达、凭什么证明”。UI 用真实页面和真实构建（可带固定数据），独立原型只用于实现前确认；硬件优先跑仿真/回放，再上实机。
 - 实现前若效果方向未定，先在实验区给用户看预览/仿真并确认；之后改动先改预览/仿真、重新确认，再改真实实现。
-- 至少让一个受影响功能端到端跑通 Launch → Drive → Evidence，再宣布验证 skill 可用；过期验证 skill 是缺陷。
-- 项目验证 skill 是共享资产，由 lead 或指定验证所有者维护；模块智能体只回报功能地图增量、命令、证据和缺口。
-- 把测试、预览、仿真和实机证据链接到受影响 `FEAT-xxx`；缺少所需证据不得标“已完成”。
+- 至少让一个受影响功能端到端跑通 Launch → Drive → Evidence，再宣布验证 skill 可用；过期验证 skill 是缺陷。纯 CLI、库或后台组件也适用，不强制虚构 UI/仿真步骤，没有服务/端口时在验证 skill 中写“不适用”。
+- 项目验证 skill 是共享资产，由 lead 或指定验证所有者维护；模块智能体只回报功能地图增量、命令、证据和缺口。新建后通常从项目根目录打开新会话或刷新技能目录时加载；当前会话未加载时可直接按该文件执行。
+- 把测试、预览、仿真和实机证据链接到受影响 `FEAT-xxx`；缺少所需证据不得标“已完成”。没有既有证据目录时用项目约定目录（可用 `verification/evidence/<日期>/`），不要仅为留证据新建 `docs/rd/`。
 
 **`rd-correct` 与 `/rd-audit`**
 
@@ -679,7 +679,7 @@ DSH 会按层级对技能去重。用户在 `~/.agents/skills` 或项目 `.agent
 - 已知限制：子智能体只在根会话树内续聊；同名本地技能优先；上游额外技能中有宿主专用内容；本插件没有独立 Web 面板或可视化预览。真实多智能体 worktree 派工的完整链路（文档带入、模块文档回交、合并后收口）未在本机自动化端到端执行，其规则通过一致性审查。
 - 架构同步脚本 `architecture-sync.mjs` 需要 Node.js；没有 Node 时按同规则手工核对。脚本校验总架构图块一致性，以及 `ARCHITECTURE.md`、`PROJECT_MAP.md`、`TEAM.md` 中是否引用了每个模块文档、`ARCHITECTURE/PROJECT_MAP` 中引用的文档是否存在；它不解析 Markdown 表格，不校验引用是否位于模块索引表行内，也不校验 Mermaid 语法、图表语义或章节完整性。这些仍需内容审查和实际渲染检查；`TEAM.md` 的历史引用不要求文件仍存在。
 - 本次实际验证（0.1.0 功能）：插件通过本地目录安装和热重载成功；技能目录包含 `rd-workflow`、`rd-start`、`rd-team`、`rd-diagnose`、`rd-experiment`、`rd-diagram` 等技能。在一个临时 Node.js 订单状态机仓库中跑通更新后的 `rd-start`：生成 PROJECT_MAP、ARCHITECTURE、TEAM、THINKING、FORBIDDEN 和 mod-order、mod-api 两个模块文档（共 7 个文件）；模块文档包含一致的 `OVERALL-ARCHITECTURE` 图块、模块架构图、Mermaid `stateDiagram-v2`、状态/转换/不变量表、接口和变更记录；`npm test` 3/3 通过，源码和测试未修改。`architecture-sync.mjs` 在该仓库检查通过（2 个模块文档）；另行测试了缺失/不一致图块的检查失败、`--write` 同步修复和 TEAM 引用缺失报错。Git 仓库可以正常 clone。`dsh plugin add <Git URL>` 形式是 DSH 的 Git 插件安装方式，但当前机器没有把 `dsh` 命令加入 PATH，未在本机执行这条 CLI 命令。Plugins 页面图标和本地化元数据未做视觉核验；图标 SVG 和 locale JSON 已通过文件级校验。
-- 0.2.0 更新验证：39 个上游技能 + 14 个 `rd-*` 共 53 个技能目录，新增 `rd-verify`、`rd-correct`、`/rd-audit`；静态校验检查了每个 skill 的 frontmatter、目录名、描述、代码围栏和用户可见性（`rd-verify`/`rd-correct` 模型可见，`/rd-audit` 仅用户），并检查 README/USAGE 计数、验证模板和 pstack 许可文件存在；`node --check index.js`、JSON 解析、`git diff --check`、`npm pack --dry-run` 通过。新技能在真实模型会话中的完整行为仍未端到端执行。
+- 0.2.0 更新验证：39 个上游技能 + 14 个 `rd-*` 共 53 个技能目录，新增 `rd-verify`、`rd-correct`、`/rd-audit`；静态校验检查了每个 skill 的 frontmatter、目录名、描述、代码围栏和用户可见性（`rd-verify`/`rd-correct` 模型可见，`/rd-audit` 仅用户），并检查 README/USAGE 计数、验证模板和 pstack 许可文件存在；`node --check index.js`、JSON 解析、`git diff --check`、`npm pack --dry-run` 通过。合并并重新启用 bundle 后，模型可见技能目录出现 `rd-verify`、`rd-correct`，`/rd-audit` 未进入模型目录，新的系统提示已加载。在临时 Node CLI 夹具中加载 `rd-verify`，生成项目级 `.agents/skills/verify-rd-verify-smoke/SKILL.md`（含功能地图和 Launch/Doctor/Drive/Evidence/Cleanup），运行 `npm test`、正常和异常 CLI 调用并保存到 `verification/evidence/`；以夹具根目录为新会话工作目录时，该 skill 能被 skill 工具加载。`rd-correct` 和 `/rd-audit` 尚无真实模型端到端 smoke。
 - 插件自身代码、新增技能和文档采用 MIT 许可，见 [LICENSE](./LICENSE)。Matt Pocock 技能采用上游 MIT 许可，版权与完整许可见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和 [licenses/mattpocock-skills-LICENSE.txt](./licenses/mattpocock-skills-LICENSE.txt)。
 - `rd-verify`、`rd-correct` 和 `/rd-audit` 的流程设计参考了 pstack（Lauren Tan / Poteto，MIT）；本包没有复制其技能文件。见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和 [licenses/pstack-LICENSE.txt](./licenses/pstack-LICENSE.txt)。
 - 上游项目：[https://github.com/mattpocock/skills](https://github.com/mattpocock/skills)、[https://github.com/cursor/plugins/tree/main/pstack](https://github.com/cursor/plugins/tree/main/pstack)

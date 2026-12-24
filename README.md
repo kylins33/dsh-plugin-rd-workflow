@@ -65,7 +65,7 @@ DeepSeek Harness 的研发工作流插件。目标是持续提高代码质量：
 
 ### 验证、预览与规则下沉
 
-- **`rd-verify`**：创建或维护项目级 `verify-<app>` skill（默认 `.agents/skills/verify-<app>/SKILL.md`，沿用项目已有 skill 目录约定），包含功能地图和 Launch / Doctor / Drive / Evidence / Cleanup。UI 改动在实现前用真实构建或可交互原型预览确认；硬件先仿真/回放再实机。完成后必须有测试和效果预览（硬件还有仿真与实机日志）证据；实机异常按 `INV` 回流仿真、测试和日志。项目验证 skill 由 lead 或指定验证所有者维护，模块智能体只回报增量。
+- **`rd-verify`**：创建或维护项目级 `verify-<app>` skill（默认 `.agents/skills/verify-<app>/SKILL.md`，沿用项目已有 skill 目录约定），包含功能地图和 Launch / Doctor / Drive / Evidence / Cleanup。UI 改动在实现前用真实构建或可交互原型预览确认；硬件先仿真/回放再实机；纯 CLI/库同样可用，不强制虚构 UI 或硬件步骤。完成后必须有测试和效果预览（硬件还有仿真与实机日志）证据；实机异常按 `INV` 回流仿真、测试和日志。项目没有既有证据目录时用项目约定目录（可用 `verification/evidence/<日期>/`）。项目验证 skill 由 lead 或指定验证所有者维护，模块智能体只回报增量；新建后从项目根目录新会话或刷新技能目录时加载。
 - **`rd-correct`**：同类错误或用户纠正反复出现时，把约束优先落到架构/API、类型、Lint/编译、CI、测试或运行时检查；文档、提示词和 skill 是最后一层。需要证明新约束能挡住旧错误，并在 `FORBIDDEN.md` 记录执行方式和证据。
 - **`/rd-audit`**：用户显式触发的文本审计。清点 AGENTS.md、CLAUDE.md、skills、README、架构/需求文档和注释，把可执行规则下沉，删除过期/重复文本和杂草注释；高影响且不可自动化的规则可做盲测，默认不做全量盲测。
 
